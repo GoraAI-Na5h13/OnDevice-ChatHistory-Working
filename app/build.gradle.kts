@@ -37,10 +37,10 @@ plugins {
 }
 
 android {
-  namespace = "com.google.ai.edge.gallery"
+  namespace = "ai.ondevice.app"
   compileSdk = 35
   defaultConfig {
-    applicationId = "com.google.aiedge.gallery"
+    applicationId = "ai.ondevice.app"
     minSdk = 31
     targetSdk = 35
     versionCode = 13
@@ -49,7 +49,7 @@ android {
     // Needed for HuggingFace auth workflows.
     // Use the scheme of the "Redirect URLs" in HuggingFace app.
     manifestPlaceholders["appAuthRedirectScheme"] = "ai.ondevice.app"
-    manifestPlaceholders["applicationName"] = "com.google.ai.edge.gallery.GalleryApplication"
+    manifestPlaceholders["applicationName"] = "ai.ondevice.app.GalleryApplication"
     
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     
@@ -62,7 +62,7 @@ android {
     buildConfigField(
         "String",
         "HF_REDIRECT_URI",
-        "\"${localProperties.getProperty("hf.redirect.uri", "com.google.aiedge.gallery:/oauth2redirect")}\""
+        "\"${localProperties.getProperty("hf.redirect.uri", "ai.ondevice.app:/oauth2redirect")}\""
     )
   }
 

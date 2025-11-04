@@ -27,7 +27,7 @@ jobs:
       run: |
         echo "sdk.dir=$ANDROID_HOME" > local.properties
         echo "hf.client.id=${{ secrets.HF_CLIENT_ID }}" >> local.properties
-        echo "hf.redirect.uri=com.google.aiedge.gallery:/oauth2redirect" >> local.properties
+        echo "hf.redirect.uri=ai.ondevice.app:/oauth2redirect" >> local.properties
     
     - name: Build Debug APK
       run: ./gradlew assembleDebug --stacktrace
