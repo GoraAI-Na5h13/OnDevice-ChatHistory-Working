@@ -1,0 +1,70 @@
+OnDevice AI - Third-Party Software Attributions
+
+================================================================================
+Google AI Edge Gallery
+================================================================================
+Copyright 2024 Google LLC
+License: Apache 2.0
+Source: https://github.com/google-ai-edge/gallery
+
+OnDevice AI is a professionally packaged and supported version of the
+open-source Google AI Edge Gallery. While the underlying code is open source,
+you're paying for:
+
+• Convenient Play Store distribution
+• Professional testing and QA
+• Regular updates and improvements
+• Customer support
+• Optimized user experience
+
+================================================================================
+Android Open Source Project
+================================================================================
+Copyright The Android Open Source Project
+License: Apache 2.0
+Source: https://source.android.com/
+
+================================================================================
+Kotlin
+================================================================================
+Copyright JetBrains s.r.o.
+License: Apache 2.0
+Source: https://github.com/JetBrains/kotlin
+
+================================================================================
+Jetpack Compose
+================================================================================
+Copyright The Android Open Source Project
+License: Apache 2.0
+Source: https://developer.android.com/jetpack/compose
+
+================================================================================
+TensorFlow Lite / MediaPipe
+================================================================================
+Copyright Google Inc.
+License: Apache 2.0
+Source: https://www.tensorflow.org/lite
+
+================================================================================
+Protocol Buffers
+================================================================================
+Copyright Google Inc.
+License: BSD 3-Clause
+Source: https://github.com/protocolbuffers/protobuf
+
+================================================================================
+Gemma Models (If Used)
+================================================================================
+The Gemma models are subject to Google's Gemma Terms of Use:
+https://ai.google.dev/gemma/terms
+
+By using Gemma models, you agree to the Gemma Terms of Use and the
+Gemma Prohibited Use Policy.
+
+================================================================================
+
+For the complete source code of OnDevice AI's open-source foundation, visit:
+https://github.com/google-ai-edge/gallery
+
+For questions about OnDevice AI specifically, contact:
+support@ondevice.ai (or your support email)
