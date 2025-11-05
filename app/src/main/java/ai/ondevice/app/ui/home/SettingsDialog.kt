@@ -323,7 +323,10 @@ fun SettingsDialog(
   }
 
   if (showTos) {
-    TosDialog(onTosAccepted = { showTos = false }, viewingMode = true)
+      TosDialog(
+        onDismiss = { showTos = false },
+        onAccept = { showTos = false }
+     )
   }
 }
 

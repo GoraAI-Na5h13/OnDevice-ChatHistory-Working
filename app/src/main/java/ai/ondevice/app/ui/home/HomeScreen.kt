@@ -420,7 +420,8 @@ fun HomeScreen(
   // Show TOS dialog for users to accept.
   if (showTosDialog) {
     TosDialog(
-      onTosAccepted = {
+      onDismiss = {}	
+      onAccept = {
         showTosDialog = false
         tosViewModel.acceptTos()
       }
