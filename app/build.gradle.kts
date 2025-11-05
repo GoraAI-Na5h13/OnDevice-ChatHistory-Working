@@ -66,11 +66,20 @@ android {
     )
   }
 
+  signingConfigs {
+    create("release") {
+      storeFile = file("../ondevice-ai-release.keystore")
+      storePassword = System.getenv("KEYSTORE_PASSWORD")
+      keyAlias = "ondevice-key"
+      keyPassword = System.getenv("KEY_PASSWORD")
+    }
+  }
+
   buildTypes {
     release {
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfig = signingConfigs.getByName("debug")
+      signingConfig = signingConfigs.getByName("release")
     }
   }
   compileOptions {
