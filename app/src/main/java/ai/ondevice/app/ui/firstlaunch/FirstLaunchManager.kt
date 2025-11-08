@@ -16,8 +16,6 @@
 
 package ai.ondevice.app.ui.firstlaunch
 
-import android.app.Activity
-import android.content.Context
 import android.util.Log
 import ai.ondevice.app.data.BuiltInTaskId
 import ai.ondevice.app.data.Model
@@ -28,15 +26,15 @@ import ai.ondevice.app.ui.modelmanager.ModelManagerViewModel
 private const val TAG = "FirstLaunchManager"
 
 /**
- * Handles first launch experience - triggers OAuth and auto-downloads default model
+ * Handles first launch experience - checks if user needs to download a model
  */
 object FirstLaunchManager {
     
     /**
-     * Check if user needs first-launch setup
-     * Returns the default model and task if auto-download should be triggered
+     * Check if user needs first-launch model download
+     * Returns the default model and task if needed
      */
-    fun getDefaultModelForFirstLaunch(
+    fun needsFirstLaunchSetup(
         modelManagerViewModel: ModelManagerViewModel
     ): Pair<Task, Model>? {
         val tasks = modelManagerViewModel.uiState.value.tasks
@@ -63,27 +61,7 @@ object FirstLaunchManager {
             return null
         }
         
-        Log.d(TAG, "Default model for first launch: ${defaultModel.name}")
+        Log.d(TAG, "User needs to download model: ${defaultModel.name}")
         return Pair(chatTask, defaultModel)
-    }
-    
-    /**
-     * Trigger OAuth authentication and then download
-     */
-    fun triggerOAuthAndDownload(
-        activity: Activity,
-        modelManagerViewModel: ModelManagerViewModel,
-        task: Task,
-        model: Model
-    ) {
-        Log.d(TAG, "Triggering OAuth for model: ${model.name}")
-        
-        // This will trigger the OAuth flow
-        // After OAuth succeeds, it will automatically download the model
-        modelManagerViewModel.requestTokenForModel(
-            activity = activity,
-            model = model,
-            task = task
-        )
     }
 }
