@@ -424,6 +424,13 @@ fun HomeScreen(
       onAccept = {
         showTosDialog = false
         tosViewModel.acceptTos()
+        
+        // Auto-download default model on first launch
+        FirstLaunchManager.checkAndTriggerFirstLaunch(
+          context = context,
+          modelManagerViewModel = modelManagerViewModel,
+          onComplete = {}
+        )
       }
     )
   }
