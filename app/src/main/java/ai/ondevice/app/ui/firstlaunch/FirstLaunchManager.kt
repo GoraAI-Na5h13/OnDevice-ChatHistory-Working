@@ -16,30 +16,31 @@
 
 package ai.ondevice.app.ui.firstlaunch
 
+import android.app.Activity
 import android.content.Context
 import android.util.Log
 import ai.ondevice.app.data.BuiltInTaskId
+import ai.ondevice.app.data.Model
 import ai.ondevice.app.data.ModelDownloadStatusType
+import ai.ondevice.app.data.Task
 import ai.ondevice.app.ui.modelmanager.ModelManagerViewModel
 
 private const val TAG = "FirstLaunchManager"
 
 /**
- * Handles first launch experience - auto-downloads default model
+ * Handles first launch experience - triggers OAuth and auto-downloads default model
  */
 object FirstLaunchManager {
     
     /**
-     * Check if user needs first-launch setup (auto-download model)
-     * Returns true if a model download was triggered
+     * Check if user needs first-launch setup
+     * Returns the default model and task if auto-download should be triggered
      */
-    fun checkAndTriggerFirstLaunch(
-        context: Context,
-        modelManagerViewModel: ModelManagerViewModel,
-        onComplete: () -> Unit
-    ): Boolean {
+    fun getDefaultModelForFirstLaunch(
+        modelManagerViewModel: ModelManagerViewModel
+    ): Pair<Task, Model>? {
         val tasks = modelManagerViewModel.uiState.value.tasks
-        val chatTask = tasks.find { it.id == BuiltInTaskId.LLM_CHAT } ?: return false
+        val chatTask = tasks.find { it.id == BuiltInTaskId.LLM_CHAT } ?: return null
         
         // Check if user already has any downloaded models
         val hasDownloadedModel = chatTask.models.any { model ->
@@ -49,8 +50,7 @@ object FirstLaunchManager {
         
         if (hasDownloadedModel) {
             Log.d(TAG, "User already has downloaded models")
-            onComplete()
-            return false
+            return null
         }
         
         // Find the best model for chat (usually Gemma3-1B-IT)
@@ -60,15 +60,30 @@ object FirstLaunchManager {
         
         if (defaultModel == null) {
             Log.e(TAG, "No models available for chat task")
-            onComplete()
-            return false
+            return null
         }
         
-        Log.d(TAG, "Triggering auto-download for model: ${defaultModel.name}")
+        Log.d(TAG, "Default model for first launch: ${defaultModel.name}")
+        return Pair(chatTask, defaultModel)
+    }
+    
+    /**
+     * Trigger OAuth authentication and then download
+     */
+    fun triggerOAuthAndDownload(
+        activity: Activity,
+        modelManagerViewModel: ModelManagerViewModel,
+        task: Task,
+        model: Model
+    ) {
+        Log.d(TAG, "Triggering OAuth for model: ${model.name}")
         
-        // Trigger download
-        modelManagerViewModel.downloadModel(chatTask, defaultModel)
-        
-        return true
+        // This will trigger the OAuth flow
+        // After OAuth succeeds, it will automatically download the model
+        modelManagerViewModel.requestTokenForModel(
+            activity = activity,
+            model = model,
+            task = task
+        )
     }
 }

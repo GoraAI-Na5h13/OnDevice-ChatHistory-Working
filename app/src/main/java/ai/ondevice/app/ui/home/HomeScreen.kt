@@ -426,12 +426,21 @@ fun HomeScreen(
         showTosDialog = false
         tosViewModel.acceptTos()
         
-        // Auto-download default model on first launch
-        FirstLaunchManager.checkAndTriggerFirstLaunch(
-          context = context,
-          modelManagerViewModel = modelManagerViewModel,
-          onComplete = {}
+        // Trigger OAuth and auto-download on first launch
+        val defaultModelPair = FirstLaunchManager.getDefaultModelForFirstLaunch(
+          modelManagerViewModel = modelManagerViewModel
         )
+        
+        if (defaultModelPair != null) {
+          val (task, model) = defaultModelPair
+          // This will open OAuth dialog, then download after authentication
+          FirstLaunchManager.triggerOAuthAndDownload(
+            activity = context as android.app.Activity,
+            modelManagerViewModel = modelManagerViewModel,
+            task = task,
+            model = model
+          )
+        }
       }
     )
   }
