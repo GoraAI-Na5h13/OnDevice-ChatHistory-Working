@@ -29,3 +29,19 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# IDE-specific files
+*.iml
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.backup
+*.bak
+*.orig
+
+# OS files
+.DS_Store
+Thumbs.db
