@@ -118,6 +118,7 @@ import ai.ondevice.app.ui.common.TaskIcon
 import ai.ondevice.app.ui.common.rememberDelayedAnimationProgress
 import ai.ondevice.app.ui.common.tos.TosDialog
 import ai.ondevice.app.ui.common.tos.TosViewModel
+import ai.ondevice.app.ui.firstlaunch.FirstLaunchManager
 import ai.ondevice.app.ui.modelmanager.ModelManagerViewModel
 import ai.ondevice.app.ui.theme.customColors
 import ai.ondevice.app.ui.theme.homePageTitleStyle
