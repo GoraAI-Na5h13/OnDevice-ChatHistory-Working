@@ -57,11 +57,19 @@
             android:strokeColor="#5FC3E4"
             android:pathData="M15,0 L30,0" />
         
-        <!-- Dots -->
-        <circle android:fillColor="#5FC3E4" android:cx="0" android:cy="-30" android:r="2.5"/>
-        <circle android:fillColor="#5FC3E4" android:cx="30" android:cy="0" android:r="2.5"/>
-        <circle android:fillColor="#5FC3E4" android:cx="0" android:cy="30" android:r="2.5"/>
-        <circle android:fillColor="#5FC3E4" android:cx="-30" android:cy="0" android:r="2.5"/>
+        <!-- Dots as paths (circles converted) -->
+        <path
+            android:fillColor="#5FC3E4"
+            android:pathData="M0,-27.5 a2.5,2.5 0 1,0 0,-5 a2.5,2.5 0 1,0 0,5"/>
+        <path
+            android:fillColor="#5FC3E4"
+            android:pathData="M32.5,0 a2.5,2.5 0 1,0 -5,0 a2.5,2.5 0 1,0 5,0"/>
+        <path
+            android:fillColor="#5FC3E4"
+            android:pathData="M0,32.5 a2.5,2.5 0 1,0 0,-5 a2.5,2.5 0 1,0 0,5"/>
+        <path
+            android:fillColor="#5FC3E4"
+            android:pathData="M-27.5,0 a2.5,2.5 0 1,0 -5,0 a2.5,2.5 0 1,0 5,0"/>
         
     </group>
 </vector>
