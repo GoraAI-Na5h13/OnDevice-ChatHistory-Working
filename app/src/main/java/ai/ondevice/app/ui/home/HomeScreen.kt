@@ -164,6 +164,24 @@ fun HomeScreen(
   modifier: Modifier = Modifier,
 ) {
   val uiState by modelManagerViewModel.uiState.collectAsState()
+  
+  // Auto-navigate to chat if model is downloaded
+  val chatTask = remember(uiState.tasks) { 
+    uiState.tasks.find { it.id == BuiltInTaskId.LLM_CHAT } 
+  }
+  val downloadedChatModel = remember(uiState.modelDownloadStatus, chatTask) {
+    chatTask?.models?.firstOrNull { model ->
+      uiState.modelDownloadStatus[model.name]?.status == ModelDownloadStatusType.SUCCEEDED
+    }
+  }
+  
+  // Navigate to chat immediately if model exists and ToS accepted
+  LaunchedEffect(downloadedChatModel) {
+    if (downloadedChatModel != null && chatTask != null && tosViewModel.getIsTosAccepted()) {
+      navigateToTaskScreen(chatTask)
+    }
+  }
+  
   var showSettingsDialog by remember { mutableStateOf(false) }
   var showImportModelSheet by remember { mutableStateOf(false) }
   var showUnsupportedFileTypeDialog by remember { mutableStateOf(false) }
