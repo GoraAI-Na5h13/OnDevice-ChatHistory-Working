@@ -107,6 +107,7 @@ import ai.ondevice.app.R
 import ai.ondevice.app.data.AppBarAction
 import ai.ondevice.app.data.AppBarActionType
 import ai.ondevice.app.data.BuiltInTaskId
+import ai.ondevice.app.data.ModelDownloadStatusType
 import ai.ondevice.app.data.Category
 import ai.ondevice.app.data.CategoryInfo
 import ai.ondevice.app.data.Task
@@ -426,14 +427,14 @@ fun HomeScreen(
         showTosDialog = false
         tosViewModel.acceptTos()
         
-        // Navigate to model download if needed on first launch
+        // Navigate to model download or chat
         val modelNeeded = FirstLaunchManager.needsFirstLaunchSetup(
           modelManagerViewModel = modelManagerViewModel
         )
         
         if (modelNeeded != null) {
           val (task, model) = modelNeeded
-          // Navigate to this task so user can download the model
+          // Navigate to download the model
           navigateToTaskScreen(task)
         }
       }
