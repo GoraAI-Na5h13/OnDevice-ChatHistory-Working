@@ -153,6 +153,9 @@ fun GalleryNavHost(
       showModelManager = true
       firebaseAnalytics?.logEvent("capability_select", bundleOf("capability_name" to task.id))
     },
+    navigateToModelScreen = { taskId, modelName ->
+      navController.navigate("$ROUTE_MODEL/$taskId/$modelName")
+    },
   )
 
   // Model manager.

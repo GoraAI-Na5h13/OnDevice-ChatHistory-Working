@@ -161,6 +161,7 @@ fun HomeScreen(
   modelManagerViewModel: ModelManagerViewModel,
   tosViewModel: TosViewModel,
   navigateToTaskScreen: (Task) -> Unit,
+  navigateToModelScreen: (String, String) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val uiState by modelManagerViewModel.uiState.collectAsState()
@@ -175,10 +176,11 @@ fun HomeScreen(
     }
   }
   
-  // Navigate to chat immediately if model exists and ToS accepted
+  // Navigate to chat with model immediately if downloaded and ToS accepted
   LaunchedEffect(downloadedChatModel) {
     if (downloadedChatModel != null && chatTask != null && tosViewModel.getIsTosAccepted()) {
-      navigateToTaskScreen(chatTask)
+      // Navigate directly to chat screen with model loaded
+      navigateToModelScreen(chatTask.id, downloadedChatModel.name)
     }
   }
   
