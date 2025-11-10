@@ -600,6 +600,8 @@ fun ChatPanel(
         }
       }
 
+      } // end Box
+
       MessageInputText(
         task = task,
         modelManagerViewModel = modelManagerViewModel,
