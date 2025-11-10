@@ -562,40 +562,11 @@ fun ChatPanel(
           }
         }
 
+        } // end else (LazyColumn)
+      } // end Box
+
         SnackbarHost(hostState = snackbarHostState, modifier = Modifier.padding(vertical = 4.dp))
 
-        // Show personalized greeting for LLM_CHAT when empty
-        if (task.id == BuiltInTaskId.LLM_CHAT && messages.isEmpty()) {
-          Column(
-            modifier = Modifier.padding(horizontal = 32.dp).fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-          ) {
-            // Icon
-            Text(
-              text = "✨",
-              style = MaterialTheme.typography.displayLarge,
-              modifier = Modifier.padding(bottom = 24.dp)
-            )
-            
-            // Time-based greeting
-            val greeting = remember {
-              val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-              when (hour) {
-                in 5..11 -> "morning"
-                in 12..17 -> "afternoon"
-                else -> "evening"
-              }
-            }
-            
-            Text(
-              text = "How can I help you this $greeting?",
-              style = MaterialTheme.typography.headlineMedium,
-              textAlign = TextAlign.Center,
-              color = MaterialTheme.colorScheme.onSurface
-            )
-          }
-        }
         // Show an info message for ask image task to get users started.
         else if (task.id == BuiltInTaskId.LLM_ASK_IMAGE && messages.isEmpty()) {
           Column(
