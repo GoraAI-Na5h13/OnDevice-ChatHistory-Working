@@ -99,21 +99,16 @@ fun ModelPickerChip(
             .padding(vertical = 4.dp)
             .graphicsLayer { alpha = if (enabled) 1f else 0.6f },
       ) Inner@{
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(21.dp)) {
-          StatusIcon(
-            task = task,
-            model = initialModel,
-            downloadStatus = modelManagerUiState.modelDownloadStatus[initialModel.name],
-          )
-          this@Inner.AnimatedVisibility(
-            visible =
-              modelInitializationStatus?.status == ModelInitializationStatusType.INITIALIZING,
-            enter = scaleIn() + fadeIn(),
-            exit = scaleOut() + fadeOut(),
-          ) {
-            // Circular progress indicator.
+        // Show only loading indicator when initializing (no status icon for cleaner UI)
+        this@Inner.AnimatedVisibility(
+          visible =
+            modelInitializationStatus?.status == ModelInitializationStatusType.INITIALIZING,
+          enter = scaleIn() + fadeIn(),
+          exit = scaleOut() + fadeOut(),
+        ) {
+          Box(contentAlignment = Alignment.Center, modifier = Modifier.size(21.dp)) {
             CircularProgressIndicator(
-              modifier = Modifier.size(24.dp).alpha(0.5f),
+              modifier = Modifier.size(20.dp),
               strokeWidth = 2.dp,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

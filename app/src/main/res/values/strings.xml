@@ -44,7 +44,7 @@
   <string name="notification_content_success" translatable="false">Model \"%s\" has been downloaded</string>
   <string name="notification_title_fail" translatable="false">Model download failed</string>
   <string name="notification_content_fail" translatable="false">Failed to download model \"%s\"</string>
-  <string name="chat_textinput_placeholder" translatable="false">Type message…</string>
+  <string name="chat_textinput_placeholder" translatable="false">Ask OnDevice AI…</string>
   <string name="chat_you" translatable="false">You</string>
   <string name="chat_llm_agent_name" translatable="false">LLM</string>
   <string name="chat_generic_agent_name" translatable="false">Model</string>
