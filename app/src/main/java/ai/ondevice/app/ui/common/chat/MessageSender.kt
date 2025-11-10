@@ -34,6 +34,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
+import androidx.compose.animation.core.*
 import ai.ondevice.app.R
 import ai.ondevice.app.ui.theme.bodySmallNarrow
 
@@ -79,10 +82,22 @@ fun MessageSender(message: ChatMessage, agentName: String = "", imageHistoryCurI
         is ChatMessageBenchmarkResult -> {
           if (message.isRunning()) {
             Spacer(modifier = Modifier.width(8.dp))
-            CircularProgressIndicator(
-              modifier = Modifier.size(10.dp),
-              strokeWidth = 1.5.dp,
-              color = MaterialTheme.colorScheme.secondary,
+            // Rotating OnDevice AI logo
+            val infiniteTransition = rememberInfiniteTransition(label = "rotation")
+            val rotation by infiniteTransition.animateFloat(
+              initialValue = 0f,
+              targetValue = 360f,
+              animationSpec = infiniteRepeatable(
+                animation = tween(2000, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+              ),
+              label = "rotation"
+            )
+            Icon(
+              painter = painterResource(id = R.drawable.logo),
+              contentDescription = "Thinking",
+              modifier = Modifier.size(12.dp).graphicsLayer { rotationZ = rotation },
+              tint = MaterialTheme.colorScheme.secondary
             )
             Spacer(modifier = Modifier.width(4.dp))
           }
@@ -101,10 +116,22 @@ fun MessageSender(message: ChatMessage, agentName: String = "", imageHistoryCurI
         is ChatMessageBenchmarkLlmResult -> {
           if (message.running) {
             Spacer(modifier = Modifier.width(8.dp))
-            CircularProgressIndicator(
-              modifier = Modifier.size(10.dp),
-              strokeWidth = 1.5.dp,
-              color = MaterialTheme.colorScheme.secondary,
+            // Rotating OnDevice AI logo
+            val infiniteTransition = rememberInfiniteTransition(label = "rotation")
+            val rotation by infiniteTransition.animateFloat(
+              initialValue = 0f,
+              targetValue = 360f,
+              animationSpec = infiniteRepeatable(
+                animation = tween(2000, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+              ),
+              label = "rotation"
+            )
+            Icon(
+              painter = painterResource(id = R.drawable.logo),
+              contentDescription = "Thinking",
+              modifier = Modifier.size(12.dp).graphicsLayer { rotationZ = rotation },
+              tint = MaterialTheme.colorScheme.secondary
             )
           }
         }
@@ -113,10 +140,22 @@ fun MessageSender(message: ChatMessage, agentName: String = "", imageHistoryCurI
         is ChatMessageImageWithHistory -> {
           if (message.isRunning()) {
             Spacer(modifier = Modifier.width(8.dp))
-            CircularProgressIndicator(
-              modifier = Modifier.size(10.dp),
-              strokeWidth = 1.5.dp,
-              color = MaterialTheme.colorScheme.secondary,
+            // Rotating OnDevice AI logo
+            val infiniteTransition = rememberInfiniteTransition(label = "rotation")
+            val rotation by infiniteTransition.animateFloat(
+              initialValue = 0f,
+              targetValue = 360f,
+              animationSpec = infiniteRepeatable(
+                animation = tween(2000, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+              ),
+              label = "rotation"
+            )
+            Icon(
+              painter = painterResource(id = R.drawable.logo),
+              contentDescription = "Thinking",
+              modifier = Modifier.size(12.dp).graphicsLayer { rotationZ = rotation },
+              tint = MaterialTheme.colorScheme.secondary
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
