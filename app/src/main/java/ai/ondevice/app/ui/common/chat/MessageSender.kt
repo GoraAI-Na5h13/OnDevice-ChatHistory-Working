@@ -16,7 +16,7 @@
 
 package ai.ondevice.app.ui.common.chat
 
-// import androidx.compose.runtime.getValue
+import androidx.compose.runtime.getValue
 import androidx.compose.material3.Icon
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.rememberInfiniteTransition
