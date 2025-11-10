@@ -267,7 +267,38 @@ fun ChatPanel(
       modifier = modifier.padding(innerPadding).consumeWindowInsets(innerPadding).imePadding()
     ) {
       Box(contentAlignment = Alignment.BottomCenter, modifier = Modifier.weight(1f)) {
-        LazyColumn(
+        // Show greeting when empty, LazyColumn when has messages
+        if (task.id == BuiltInTaskId.LLM_CHAT && messages.isEmpty()) {
+          // Personalized greeting for empty chat
+          Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+          ) {
+            Text(
+              text = "✨",
+              style = MaterialTheme.typography.displayLarge,
+              modifier = Modifier.padding(bottom = 24.dp)
+            )
+            
+            val greeting = remember {
+              val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+              when (hour) {
+                in 5..11 -> "morning"
+                in 12..17 -> "afternoon"
+                else -> "evening"
+              }
+            }
+            
+            Text(
+              text = "How can I help you this $greeting?",
+              style = MaterialTheme.typography.headlineMedium,
+              textAlign = TextAlign.Center,
+              color = MaterialTheme.colorScheme.onSurface
+            )
+          }
+        } else {
+          LazyColumn(
           modifier =
             Modifier.fillMaxSize().nestedScroll(nestedScrollConnection).semantics {
               contentDescription = "Chat panel"
