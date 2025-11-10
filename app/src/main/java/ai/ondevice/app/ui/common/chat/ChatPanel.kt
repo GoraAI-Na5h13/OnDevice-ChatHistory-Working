@@ -562,7 +562,6 @@ fun ChatPanel(
           }
         }
 
-        } // end else (LazyColumn)
       } // end Box
 
         SnackbarHost(hostState = snackbarHostState, modifier = Modifier.padding(vertical = 4.dp))
