@@ -95,7 +95,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.painterResource
 import ai.ondevice.app.R
 import androidx.compose.ui.text.style.TextAlign
-import ai.ondevice.app.R
 import ai.ondevice.app.data.BuiltInTaskId
 import ai.ondevice.app.data.Model
 import ai.ondevice.app.data.Task
