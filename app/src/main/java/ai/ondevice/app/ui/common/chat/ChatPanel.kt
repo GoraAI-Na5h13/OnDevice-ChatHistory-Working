@@ -561,13 +561,12 @@ fun ChatPanel(
             }
           }
         }
-
       } // end Box
 
         SnackbarHost(hostState = snackbarHostState, modifier = Modifier.padding(vertical = 4.dp))
 
         // Show an info message for ask image task to get users started.
-        else if (task.id == BuiltInTaskId.LLM_ASK_IMAGE && messages.isEmpty()) {
+        if (task.id == BuiltInTaskId.LLM_ASK_IMAGE && messages.isEmpty()) {
           Column(
             modifier = Modifier.padding(horizontal = 16.dp).fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
