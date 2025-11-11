@@ -411,6 +411,10 @@ fun MessageInputText(
                         showAddContentMenu = false
                       },
                     
+                    // Pick a file.
+                    DropdownMenuItem(
+                    // Pick a file.
+                    DropdownMenuItem(
                       text = {
                         Row(
                           verticalAlignment = Alignment.CenterVertically,
@@ -426,8 +430,6 @@ fun MessageInputText(
                         showAddContentMenu = false
                       },
                     )
-                    )
-                  }
 
                   // Audio related menu items.
                   if (showAudioItemsInMenu) {
