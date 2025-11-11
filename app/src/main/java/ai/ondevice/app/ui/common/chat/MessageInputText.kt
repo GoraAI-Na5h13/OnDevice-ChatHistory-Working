@@ -70,7 +70,6 @@ import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.AudioFile
-import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FlipCameraAndroid
 import androidx.compose.material.icons.rounded.History
@@ -410,26 +409,8 @@ fun MessageInputText(
                         )
                         showAddContentMenu = false
                       },
-                    
-                    // Pick a file.
-                    DropdownMenuItem(
-                    // Pick a file.
-                    DropdownMenuItem(
-                      text = {
-                        Row(
-                          verticalAlignment = Alignment.CenterVertically,
-                          horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                          Icon(Icons.Rounded.AttachFile, contentDescription = "")
-                          Text("Files")
-                        }
-                      },
-                      enabled = true,
-                      onClick = {
-                        // TODO: Implement file picker
-                        showAddContentMenu = false
-                      },
                     )
+                  }
 
                   // Audio related menu items.
                   if (showAudioItemsInMenu) {
