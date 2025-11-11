@@ -68,6 +68,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.AudioFile
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FlipCameraAndroid
@@ -365,7 +366,7 @@ fun MessageInputText(
                           horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                           Icon(Icons.Rounded.PhotoCamera, contentDescription = "")
-                          Text("Take a picture")
+                          Text("Camera")
                         }
                       },
                       enabled = enableAddImageMenuItems,
@@ -397,7 +398,7 @@ fun MessageInputText(
                           horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                           Icon(Icons.Rounded.Photo, contentDescription = "")
-                          Text("Pick from album")
+                          Text("Image")
                         }
                       },
                       enabled = enableAddImageMenuItems,
