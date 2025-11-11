@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ai.ondevice.app.R
+import ai.ondevice.app.ui.common.RotatingLogoIcon
 
 /**
  * Composable function to display a visual indicator for model initialization status.
