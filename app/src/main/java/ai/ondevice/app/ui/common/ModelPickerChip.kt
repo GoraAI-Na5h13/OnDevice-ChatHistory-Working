@@ -17,13 +17,7 @@
 package ai.ondevice.app.ui.common
 
 import ai.ondevice.app.R
-import androidx.compose.ui.res.painterResource
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.LinearEasing
+import ai.ondevice.app.ui.common.RotatingLogoIcon
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -50,7 +44,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -58,7 +51,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.style.TextOverflow
@@ -116,20 +108,9 @@ fun ModelPickerChip(
         ) {
           Box(contentAlignment = Alignment.Center, modifier = Modifier.size(21.dp)) {
             // Rotating OnDevice AI logo
-            val infiniteTransition = rememberInfiniteTransition(label = "rotation")
-            val rotation by infiniteTransition.animateFloat(
-              initialValue = 0f,
-              targetValue = 360f,
-              animationSpec = infiniteRepeatable(
-                animation = tween(2000, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart
-              ),
-              label = "rotation"
-            )
-            Icon(
-              painter = painterResource(id = R.drawable.logo),
-              contentDescription = "Loading",
-              modifier = Modifier.size(20.dp).graphicsLayer { rotationZ = rotation },
+            RotatingLogoIcon(
+              modifier = Modifier.size(20.dp),
+              size = 20.dp,
               tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
           }
