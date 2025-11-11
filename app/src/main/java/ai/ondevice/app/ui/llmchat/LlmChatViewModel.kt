@@ -194,12 +194,9 @@ open class LlmChatViewModelBase() : ChatViewModel() {
 
       while (true) {
         try {
-          val supportImage =
-            model.llmSupportImage &&
-              task.id == ai.ondevice.app.data.BuiltInTaskId.LLM_ASK_IMAGE
-          val supportAudio =
-            model.llmSupportAudio &&
-              task.id == ai.ondevice.app.data.BuiltInTaskId.LLM_ASK_AUDIO
+          // Enable features based on model capabilities, not task ID
+          val supportImage = model.llmSupportImage
+          val supportAudio = model.llmSupportAudio
           LlmChatModelHelper.resetSession(
             model = model,
             supportImage = supportImage,
