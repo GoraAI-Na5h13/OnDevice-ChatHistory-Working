@@ -641,9 +641,9 @@ fun ChatPanel(
         onAmplitudeChanged = { curAmplitude = it },
         showPromptTemplatesInMenu = false,
         showImagePickerInMenu =
-          selectedModel.llmSupportImage && (task.id === BuiltInTaskId.LLM_ASK_IMAGE || task.id === BuiltInTaskId.LLM_CHAT),
+          selectedModel.llmSupportImage,  // Show for any model with image support
         showAudioItemsInMenu =
-          selectedModel.llmSupportAudio && task.id === BuiltInTaskId.LLM_ASK_AUDIO,
+          selectedModel.llmSupportAudio,  // Show for any model with audio support
         showStopButtonWhenInProgress = showStopButtonInInputWhenInProgress,
       )
     }
