@@ -410,6 +410,24 @@ fun MessageInputText(
                         )
                         showAddContentMenu = false
                       },
+                    
+                    // Pick a file.
+                    DropdownMenuItem(
+                      text = {
+                        Row(
+                          verticalAlignment = Alignment.CenterVertically,
+                          horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                          Icon(Icons.Rounded.AttachFile, contentDescription = "")
+                          Text("Files")
+                        }
+                      },
+                      enabled = true,
+                      onClick = {
+                        // TODO: Implement file picker
+                        showAddContentMenu = false
+                      },
+                    )
                     )
                   }
 
