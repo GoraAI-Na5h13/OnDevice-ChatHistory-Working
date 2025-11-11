@@ -16,14 +16,7 @@
 
 package ai.ondevice.app.ui.common.chat
 
-import androidx.compose.runtime.getValue
 import androidx.compose.material3.Icon
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.ui.tooling.preview.Preview
 // import ai.ondevice.app.ui.theme.GalleryTheme
 
@@ -42,10 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
-import androidx.compose.animation.core.*
 import ai.ondevice.app.R
+import ai.ondevice.app.ui.common.RotatingLogoIcon
 import ai.ondevice.app.ui.theme.bodySmallNarrow
 
 data class MessageLayoutConfig(
