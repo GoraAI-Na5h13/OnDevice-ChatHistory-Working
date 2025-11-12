@@ -76,6 +76,23 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 private const val TAG = "AGGalleryNavGraph"
+
+/**
+ * Handles back button action in task screens.
+ * 
+ * FUTURE: This will open a side panel with:
+ * - New Chat
+ * - Chats (with search)
+ * - Recent Chats
+ * 
+ * CURRENT: Minimizes app to prevent navigating to HomeScreen
+ */
+@Composable
+private fun handleBackButtonAction() {
+  val activity = androidx.activity.compose.LocalActivity.current
+  // TODO: Replace with side panel toggle when implemented
+  activity?.moveTaskToBack(true)
+}
 private const val ROUTE_PLACEHOLDER = "placeholder"
 private const val ROUTE_MODEL = "route_model"
 private const val ENTER_ANIMATION_DURATION_MS = 500
@@ -210,7 +227,7 @@ fun GalleryNavHost(
               data =
                 CustomTaskDataForBuiltinTask(
                   modelManagerViewModel = modelManagerViewModel,
-                  onNavUp = { navController.navigateUp() },
+                  onNavUp = { handleBackButtonAction() },
                 )
             )
           } else {
@@ -218,7 +235,7 @@ fun GalleryNavHost(
             CustomTaskScreen(
               task = customTask.task,
               modelManagerViewModel = modelManagerViewModel,
-              onNavigateUp = { navController.navigateUp() },
+              onNavigateUp = { handleBackButtonAction() },
               disableAppBarControls = disableAppBarControls,
             ) { bottomPadding ->
               customTask.MainScreen(
