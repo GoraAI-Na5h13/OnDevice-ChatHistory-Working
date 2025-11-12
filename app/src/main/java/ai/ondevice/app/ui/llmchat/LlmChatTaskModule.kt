@@ -64,8 +64,8 @@ class LlmChatTask @Inject constructor() : CustomTask {
     LlmChatModelHelper.initialize(
       context = context,
       model = model,
-      supportImage = false,
-      supportAudio = false,
+      supportImage = model.llmSupportImage,  // Enable based on model capability
+      supportAudio = model.llmSupportAudio,  // Enable based on model capability
       onDone = onDone,
     )
   }
@@ -123,8 +123,8 @@ class LlmAskImageTask @Inject constructor() : CustomTask {
     LlmChatModelHelper.initialize(
       context = context,
       model = model,
-      supportImage = true,
-      supportAudio = false,
+      supportImage = model.llmSupportImage,  // Enable based on model capability
+      supportAudio = model.llmSupportAudio,  // Enable based on model capability
       onDone = onDone,
     )
   }
@@ -186,8 +186,8 @@ class LlmAskAudioTask @Inject constructor() : CustomTask {
     LlmChatModelHelper.initialize(
       context = context,
       model = model,
-      supportImage = false,
-      supportAudio = true,
+      supportImage = model.llmSupportImage,  // Enable based on model capability
+      supportAudio = model.llmSupportAudio,  // Enable based on model capability
       onDone = onDone,
     )
   }
