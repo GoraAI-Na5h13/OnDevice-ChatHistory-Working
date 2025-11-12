@@ -212,10 +212,7 @@ fun GalleryNavHost(
               data =
                 CustomTaskDataForBuiltinTask(
                   modelManagerViewModel = modelManagerViewModel,
-                  onNavUp = { 
-                  // TODO: Replace with side panel when implemented
-                  androidx.activity.compose.LocalActivity.current?.moveTaskToBack(true)
-                },
+                  onNavUp = { navController.navigateUp() },
                 )
             )
           } else {
@@ -223,10 +220,7 @@ fun GalleryNavHost(
             CustomTaskScreen(
               task = customTask.task,
               modelManagerViewModel = modelManagerViewModel,
-              onNavigateUp = { 
-                  // TODO: Replace with side panel when implemented
-                  androidx.activity.compose.LocalActivity.current?.moveTaskToBack(true)
-                },
+              onNavigateUp = { navController.navigateUp() },
               disableAppBarControls = disableAppBarControls,
             ) { bottomPadding ->
               customTask.MainScreen(
