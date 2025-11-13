@@ -83,7 +83,9 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -377,169 +379,174 @@ fun MessageInputText(
                     modifier = Modifier.size(28.dp),
                   )
                 }
-                DropdownMenu(
-                  expanded = showAddContentMenu,
-                  onDismissRequest = { showAddContentMenu = false },
-                ) {
-                  // Image related menu items.
-                  if (showImagePickerInMenu) {
-                    // Take a picture.
-                    DropdownMenuItem(
-                      text = {
-                        Row(
-                          verticalAlignment = Alignment.CenterVertically,
-                          horizontalArrangement = Arrangement.spacedBy(6.dp),
+                // Horizontal bottom sheet (Gemini-style) - 4 buttons only
+                if (showAddContentMenu) {
+                  ModalBottomSheet(
+                    onDismissRequest = { showAddContentMenu = false },
+                    containerColor = MaterialTheme.colorScheme.surface,
+                  ) {
+                    Row(
+                      modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 32.dp),
+                      horizontalArrangement = Arrangement.SpaceEvenly,
+                    ) {
+                      // Camera button
+                      if (showImagePickerInMenu) {
+                        Column(
+                          horizontalAlignment = Alignment.CenterHorizontally,
+                          verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                          Icon(Icons.Rounded.PhotoCamera, contentDescription = "")
-                          Text("Camera")
-                        }
-                      },
-                      enabled = enableAddImageMenuItems,
-                      onClick = {
-                        // Check permission
-                        when (PackageManager.PERMISSION_GRANTED) {
-                          // Already got permission. Call the lambda.
-                          ContextCompat.checkSelfPermission(
-                            context,
-                            Manifest.permission.CAMERA,
-                          ) -> {
-                            showAddContentMenu = false
-                            showCameraCaptureBottomSheet = true
-                          }
-
-                          // Otherwise, ask for permission
-                          else -> {
-                            takePicturePermissionLauncher.launch(Manifest.permission.CAMERA)
-                          }
-                        }
-                      },
-                    )
-
-                    // Pick an image from album.
-                    DropdownMenuItem(
-                      text = {
-                        Row(
-                          verticalAlignment = Alignment.CenterVertically,
-                          horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                          Icon(Icons.Rounded.Photo, contentDescription = "")
-                          Text("Image")
-                        }
-                      },
-                      enabled = enableAddImageMenuItems,
-                      onClick = {
-                        // Launch the photo picker and let the user choose only images.
-                        pickMedia.launch(
-                          PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                        )
-                        showAddContentMenu = false
-                      },
-                    )
-                  }
-
-                  // Audio related menu items.
-                  if (showAudioItemsInMenu) {
-                    DropdownMenuItem(
-                      text = {
-                        Row(
-                          verticalAlignment = Alignment.CenterVertically,
-                          horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                          Icon(Icons.Rounded.Mic, contentDescription = "")
-                          Text("Record audio clip")
-                        }
-                      },
-                      enabled = enableRecordAudioClipMenuItems,
-                      onClick = {
-                        // Check permission
-                        when (PackageManager.PERMISSION_GRANTED) {
-                          // Already got permission. Call the lambda.
-                          ContextCompat.checkSelfPermission(
-                            context,
-                            Manifest.permission.RECORD_AUDIO,
-                          ) -> {
-                            handleClickRecordAudioClip()
-                          }
-
-                          // Otherwise, ask for permission
-                          else -> {
-                            recordAudioClipsPermissionLauncher.launch(
-                              Manifest.permission.RECORD_AUDIO
+                          FilledIconButton(
+                            onClick = {
+                              when (PackageManager.PERMISSION_GRANTED) {
+                                ContextCompat.checkSelfPermission(
+                                  context,
+                                  Manifest.permission.CAMERA,
+                                ) -> {
+                                  showAddContentMenu = false
+                                  showCameraCaptureBottomSheet = true
+                                }
+                                else -> {
+                                  takePicturePermissionLauncher.launch(Manifest.permission.CAMERA)
+                                }
+                              }
+                            },
+                            enabled = enableAddImageMenuItems,
+                            modifier = Modifier.size(64.dp),
+                            colors = IconButtonDefaults.filledIconButtonColors(
+                              containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            ),
+                          ) {
+                            Icon(
+                              Icons.Rounded.PhotoCamera,
+                              contentDescription = "Camera",
+                              modifier = Modifier.size(28.dp),
                             )
                           }
+                          Text(
+                            "Camera",
+                            style = MaterialTheme.typography.labelMedium,
+                          )
                         }
-                      },
-                    )
 
-                    DropdownMenuItem(
-                      text = {
-                        Row(
-                          verticalAlignment = Alignment.CenterVertically,
-                          horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        // Gallery button
+                        Column(
+                          horizontalAlignment = Alignment.CenterHorizontally,
+                          verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                          Icon(Icons.Rounded.AudioFile, contentDescription = "")
-                          Text("Pick wav file")
-                        }
-                      },
-                      enabled = enableRecordAudioClipMenuItems,
-                      onClick = {
-                        showAddContentMenu = false
-
-                        // Show file picker.
-                        val intent =
-                          Intent(Intent.ACTION_GET_CONTENT).apply {
-                            addCategory(Intent.CATEGORY_OPENABLE)
-                            type = "audio/*"
-
-                            // Provide a list of more specific MIME types to filter for.
-                            val mimeTypes = arrayOf("audio/wav", "audio/x-wav")
-                            putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes)
-
-                            // Single select.
-                            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
-                              .addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
-                              .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                          FilledIconButton(
+                            onClick = {
+                              pickMedia.launch(
+                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                              )
+                              showAddContentMenu = false
+                            },
+                            enabled = enableAddImageMenuItems,
+                            modifier = Modifier.size(64.dp),
+                            colors = IconButtonDefaults.filledIconButtonColors(
+                              containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            ),
+                          ) {
+                            Icon(
+                              Icons.Rounded.Photo,
+                              contentDescription = "Gallery",
+                              modifier = Modifier.size(28.dp),
+                            )
                           }
-                        pickWav.launch(intent)
-                      },
-                    )
-                  }
-
-                  // Prompt templates.
-                  if (showPromptTemplatesInMenu) {
-                    DropdownMenuItem(
-                      text = {
-                        Row(
-                          verticalAlignment = Alignment.CenterVertically,
-                          horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                          Icon(Icons.Rounded.PostAdd, contentDescription = "")
-                          Text("Prompt templates")
+                          Text(
+                            "Gallery",
+                            style = MaterialTheme.typography.labelMedium,
+                          )
                         }
-                      },
-                      onClick = {
-                        onOpenPromptTemplatesClicked()
-                        showAddContentMenu = false
-                      },
-                    )
-                  }
-                  // Prompt history.
-                  DropdownMenuItem(
-                    text = {
-                      Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                      ) {
-                        Icon(Icons.Rounded.History, contentDescription = "")
-                        Text("Input history")
                       }
-                    },
-                    onClick = {
-                      showAddContentMenu = false
-                      showTextInputHistorySheet = true
-                    },
-                  )
+
+                      // Files button (using WAV picker for now)
+                      if (showAudioItemsInMenu) {
+                        Column(
+                          horizontalAlignment = Alignment.CenterHorizontally,
+                          verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                          FilledIconButton(
+                            onClick = {
+                              showAddContentMenu = false
+                              val intent =
+                                Intent(Intent.ACTION_GET_CONTENT).apply {
+                                  addCategory(Intent.CATEGORY_OPENABLE)
+                                  type = "audio/*"
+                                  val mimeTypes = arrayOf("audio/wav", "audio/x-wav")
+                                  putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes)
+                                  putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
+                                    .addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+                                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                }
+                              pickWav.launch(intent)
+                            },
+                            enabled = enableRecordAudioClipMenuItems,
+                            modifier = Modifier.size(64.dp),
+                            colors = IconButtonDefaults.filledIconButtonColors(
+                              containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            ),
+                          ) {
+                            Icon(
+                              Icons.Rounded.AttachFile,
+                              contentDescription = "Files",
+                              modifier = Modifier.size(28.dp),
+                            )
+                          }
+                          Text(
+                            "Files",
+                            style = MaterialTheme.typography.labelMedium,
+                          )
+                        }
+
+                        // Audio button
+                        Column(
+                          horizontalAlignment = Alignment.CenterHorizontally,
+                          verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                          FilledIconButton(
+                            onClick = {
+                              when (PackageManager.PERMISSION_GRANTED) {
+                                ContextCompat.checkSelfPermission(
+                                  context,
+                                  Manifest.permission.RECORD_AUDIO,
+                                ) -> {
+                                  handleClickRecordAudioClip()
+                                }
+                                else -> {
+                                  recordAudioClipsPermissionLauncher.launch(
+                                    Manifest.permission.RECORD_AUDIO
+                                  )
+                                }
+                              }
+                            },
+                            modifier = Modifier.size(64.dp),
+                            colors = IconButtonDefaults.filledIconButtonColors(
+                              containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            ),
+                          ) {
+                            Icon(
+                              Icons.Rounded.Mic,
+                              contentDescription = "Audio",
+                              modifier = Modifier.size(28.dp),
+                            )
+                          }
+                          Text(
+                            "Audio",
+                            style = MaterialTheme.typography.labelMedium,
+                          )
+                        }
+                      }
+                    }
+                  }
                 }
+
+                /* COMMENTED OUT - Prompt Templates & Input History
+                // These were removed from the + button menu
+                // Can be re-enabled or moved elsewhere if needed
+                */
+
 
                 Spacer(modifier = Modifier.width(8.dp))
 
