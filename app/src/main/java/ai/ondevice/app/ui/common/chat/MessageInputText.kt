@@ -567,6 +567,34 @@ fun MessageInputText(
                     }
                   }
                 }
+                // Send button. Only shown when text is not empty.
+                else if (curMessage.isNotEmpty()) {
+                  IconButton(
+                    enabled = !inProgress && !isResettingSession,
+                    onClick = {
+                      onSendMessage(
+                        createMessagesToSend(
+                          pickedImages = pickedImages,
+                          audioClips = pickedAudioClips,
+                          text = curMessage.trim(),
+                        )
+                      )
+                      pickedImages = listOf()
+                      pickedAudioClips = listOf()
+                    },
+                    colors =
+                      IconButtonDefaults.iconButtonColors(
+                        containerColor = getTaskIconColor(task = task)
+                      ),
+                  ) {
+                    Icon(
+                      Icons.AutoMirrored.Rounded.Send,
+                      contentDescription = "Message send prompt button",
+                      modifier = Modifier.offset(x = 2.dp),
+                      tint = Color.White,
+                    )
+                  }
+                }
               }
             }
 
