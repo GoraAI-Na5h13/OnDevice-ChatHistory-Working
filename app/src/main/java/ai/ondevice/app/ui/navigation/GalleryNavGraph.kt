@@ -317,7 +317,7 @@ private fun CustomTaskScreen(
         modelPreparing = disableAppBarControls,
         canShowResetSessionButton = false,
         onConfigChanged = { _, _ -> },
-        onBackClicked = { handleNavigateUp() },
+        onMenuClicked = { handleNavigateUp() },
         onModelSelected = { prevModel, newSelectedModel ->
           scope.launch(Dispatchers.Default) {
             // Clean up prev model.

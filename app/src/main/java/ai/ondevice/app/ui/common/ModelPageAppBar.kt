@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.MapsUgc
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -66,7 +67,7 @@ fun ModelPageAppBar(
   task: Task,
   model: Model,
   modelManagerViewModel: ModelManagerViewModel,
-  onBackClicked: () -> Unit,
+  onMenuClicked: () -> Unit,
   onModelSelected: (prev: Model, cur: Model) -> Unit,
   inProgress: Boolean,
   modelPreparing: Boolean,
@@ -127,8 +128,8 @@ fun ModelPageAppBar(
     // The back button.
     navigationIcon = {
       val enableBackButton = !isModelInitializing && !inProgress
-      IconButton(onClick = onBackClicked, enabled = enableBackButton) {
-        Icon(imageVector = Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "")
+      IconButton(onClick = onMenuClicked, enabled = enableBackButton) {
+        Icon(imageVector = Icons.Rounded.Menu, contentDescription = "")
       }
     },
     // The config button for the model (if existed).

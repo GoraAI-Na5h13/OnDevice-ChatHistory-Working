@@ -63,6 +63,7 @@ import ai.ondevice.app.data.Model
 import ai.ondevice.app.data.ModelDownloadStatusType
 import ai.ondevice.app.data.Task
 import ai.ondevice.app.ui.common.ModelPageAppBar
+import ai.ondevice.app.ui.common.ChatMenuSheet
 import ai.ondevice.app.ui.modelmanager.ModelInitializationStatusType
 import ai.ondevice.app.ui.modelmanager.ModelManagerViewModel
 import kotlinx.coroutines.Dispatchers
@@ -160,7 +161,7 @@ fun ChatView(
             model = selectedModel,
           )
         },
-        onBackClicked = { handleNavigateUp() },
+        onMenuClicked = { showMenu = true },
         onModelSelected = { prevModel, curModel ->
           if (prevModel.name != curModel.name) {
             modelManagerViewModel.cleanupModel(context = context, task = task, model = prevModel)
@@ -262,6 +263,16 @@ fun ChatView(
         }
       }
     }
+  }
+
+  // Chat menu bottom sheet
+  if (showMenu) {
+    ChatMenuSheet(
+      onDismiss = { showMenu = false },
+      onNewChat = {
+        onResetSessionClicked(selectedModel)
+      }
+    )
   }
 }
 
