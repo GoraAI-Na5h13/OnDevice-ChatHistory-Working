@@ -654,6 +654,7 @@ fun ChatPanel(
         showStopButtonWhenInProgress = showStopButtonInInputWhenInProgress,
       )
       } // end Surface
+    } // close parent container
   }
 
   // Error dialog.
