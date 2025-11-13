@@ -28,6 +28,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -601,6 +602,12 @@ fun ChatPanel(
 
       } // end Box
 
+      Surface(
+        shadowElevation = 8.dp,
+        tonalElevation = 3.dp,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        modifier = Modifier.fillMaxWidth()
+      ) {
       MessageInputText(
         task = task,
         modelManagerViewModel = modelManagerViewModel,
@@ -646,7 +653,7 @@ fun ChatPanel(
           selectedModel.llmSupportAudio,  // Show for any model with audio support
         showStopButtonWhenInProgress = showStopButtonInInputWhenInProgress,
       )
-    }
+      } // end Surface
   }
 
   // Error dialog.
