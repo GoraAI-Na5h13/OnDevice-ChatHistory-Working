@@ -320,38 +320,70 @@ fun MessageInputText(
       }
     }
 
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.heightIn(min = 76.dp)) {
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.heightIn(min = 120.dp)) {
       AnimatedContent(targetState = showAudioRecorder) { curShowAudioRecotder ->
         when (curShowAudioRecotder) {
           // Input
           false ->
-            Box(contentAlignment = Alignment.CenterStart) {
-              // A plus button to show a popup menu to add stuff to the chat.
-              IconButton(
-                enabled = !inProgress && !isResettingSession,
-                onClick = { showAddContentMenu = true },
-                modifier = Modifier.offset(x = 16.dp).alpha(0.8f),
+            Column(
+              modifier =
+                Modifier.fillMaxWidth()
+                  .padding(12.dp)
+                  .border(
+                    1.dp,
+                    MaterialTheme.colorScheme.outlineVariant,
+                    RoundedCornerShape(28.dp),
+                  ),
+            ) {
+              // Row 1: TextField only (full width)
+              Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
               ) {
-                Icon(
-                  Icons.Rounded.Add,
-                  contentDescription = "Image menu button",
-                  modifier = Modifier.size(28.dp),
+                TextField(
+                  value = curMessage,
+                  minLines = 1,
+                  maxLines = 3,
+                  onValueChange = onValueChanged,
+                  colors =
+                    TextFieldDefaults.colors(
+                      unfocusedContainerColor = Color.Transparent,
+                      focusedContainerColor = Color.Transparent,
+                      focusedIndicatorColor = Color.Transparent,
+                      unfocusedIndicatorColor = Color.Transparent,
+                      disabledIndicatorColor = Color.Transparent,
+                      disabledContainerColor = Color.Transparent,
+                    ),
+                  textStyle = bodyLargeNarrow,
+                  modifier =
+                    Modifier.fillMaxWidth().semantics {
+                      contentDescription = "Prompt input text field"
+                    },
+                  placeholder = { Text(stringResource(textFieldPlaceHolderRes)) },
                 )
               }
+
+              // Row 2: Buttons
               Row(
-                modifier =
-                  Modifier.fillMaxWidth()
-                    .padding(12.dp)
-                    .border(
-                      1.dp,
-                      MaterialTheme.colorScheme.outlineVariant,
-                      RoundedCornerShape(28.dp),
-                    ),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
               ) {
                 val enableAddImageMenuItems = (imageCount + pickedImages.size) < MAX_IMAGE_COUNT
                 val enableRecordAudioClipMenuItems =
                   (audioClipMessageCount + pickedAudioClips.size) < MAX_AUDIO_CLIP_COUNT
+
+                // Plus button
+                IconButton(
+                  enabled = !inProgress && !isResettingSession,
+                  onClick = { showAddContentMenu = true },
+                  modifier = Modifier.size(40.dp),
+                ) {
+                  Icon(
+                    Icons.Rounded.Add,
+                    contentDescription = "Image menu button",
+                    modifier = Modifier.size(28.dp),
+                  )
+                }
                 DropdownMenu(
                   expanded = showAddContentMenu,
                   onDismissRequest = { showAddContentMenu = false },
@@ -516,29 +548,6 @@ fun MessageInputText(
                   )
                 }
 
-                // Text field.
-                TextField(
-                  value = curMessage,
-                  minLines = 1,
-                  maxLines = 3,
-                  onValueChange = onValueChanged,
-                  colors =
-                    TextFieldDefaults.colors(
-                      unfocusedContainerColor = Color.Transparent,
-                      focusedContainerColor = Color.Transparent,
-                      focusedIndicatorColor = Color.Transparent,
-                      unfocusedIndicatorColor = Color.Transparent,
-                      disabledIndicatorColor = Color.Transparent,
-                      disabledContainerColor = Color.Transparent,
-                    ),
-                  textStyle = bodyLargeNarrow,
-                  modifier =
-                    Modifier.weight(1f).padding(start = 36.dp).semantics {
-                      contentDescription = "Prompt input text field"
-                    },
-                  placeholder = { Text(stringResource(textFieldPlaceHolderRes)) },
-                )
-
                 Spacer(modifier = Modifier.width(8.dp))
 
                 if (inProgress && showStopButtonWhenInProgress) {
@@ -558,35 +567,6 @@ fun MessageInputText(
                     }
                   }
                 }
-                // Send button. Only shown when text is not empty.
-                else if (curMessage.isNotEmpty()) {
-                  IconButton(
-                    enabled = !inProgress && !isResettingSession,
-                    onClick = {
-                      onSendMessage(
-                        createMessagesToSend(
-                          pickedImages = pickedImages,
-                          audioClips = pickedAudioClips,
-                          text = curMessage.trim(),
-                        )
-                      )
-                      pickedImages = listOf()
-                      pickedAudioClips = listOf()
-                    },
-                    colors =
-                      IconButtonDefaults.iconButtonColors(
-                        containerColor = getTaskIconColor(task = task)
-                      ),
-                  ) {
-                    Icon(
-                      Icons.AutoMirrored.Rounded.Send,
-                      contentDescription = "Message send prompt button",
-                      modifier = Modifier.offset(x = 2.dp),
-                      tint = Color.White,
-                    )
-                  }
-                }
-                Spacer(modifier = Modifier.width(4.dp))
               }
             }
 
