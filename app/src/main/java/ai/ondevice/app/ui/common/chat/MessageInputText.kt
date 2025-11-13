@@ -329,7 +329,7 @@ fun MessageInputText(
               modifier = Modifier.fillMaxWidth(),
             ) {
               // Top border
-              Divider(
+              HorizontalDivider(
                 color = MaterialTheme.colorScheme.outlineVariant,
                 thickness = 1.dp
               )
