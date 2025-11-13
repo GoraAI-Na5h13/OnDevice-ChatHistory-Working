@@ -326,15 +326,14 @@ fun MessageInputText(
           // Input
           false ->
             Column(
-              modifier =
-                Modifier.fillMaxWidth()
-                  .padding(12.dp)
-                  .border(
-                    1.dp,
-                    MaterialTheme.colorScheme.outlineVariant,
-                    RoundedCornerShape(28.dp),
-                  ),
+              modifier = Modifier.fillMaxWidth(),
             ) {
+              // Top border
+              Divider(
+                color = MaterialTheme.colorScheme.outlineVariant,
+                thickness = 1.dp
+              )
+              
               // Row 1: TextField only (full width)
               Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
