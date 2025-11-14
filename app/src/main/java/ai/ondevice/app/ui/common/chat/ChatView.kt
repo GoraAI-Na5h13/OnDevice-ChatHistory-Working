@@ -272,6 +272,17 @@ fun ChatView(
       onDismiss = { showMenu = false },
       onNewChat = {
         onResetSessionClicked(selectedModel)
+      },
+      history = modelManagerUiState.textInputHistory,
+      onHistoryItemClicked = { item ->
+        // TODO: Load chat with this prompt
+        onResetSessionClicked(selectedModel)
+      },
+      onHistoryItemDeleted = { item ->
+        modelManagerViewModel.deleteTextInputHistoryItem(item)
+      },
+      onHistoryItemsDeleteAll = {
+        modelManagerViewModel.clearTextInputHistory()
       }
     )
   }
