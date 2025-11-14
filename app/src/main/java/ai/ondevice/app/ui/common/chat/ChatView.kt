@@ -279,7 +279,7 @@ fun ChatView(
         onResetSessionClicked(selectedModel)
       },
       onHistoryItemDeleted = { item ->
-        modelManagerViewModel.deleteTextInputHistoryItem(item)
+        modelManagerViewModel.deleteTextInputHistory(item)
       },
       onHistoryItemsDeleteAll = {
         modelManagerViewModel.clearTextInputHistory()
