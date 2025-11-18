@@ -273,7 +273,7 @@ open class LlmChatViewModelBase(
 }
 
 @HiltViewModel class LlmChatViewModel @Inject constructor(
-  conversationDao: ConversationDao? = null
+  conversationDao: ConversationDao?
 ) : LlmChatViewModelBase(conversationDao)
 
 @HiltViewModel class LlmAskImageViewModel @Inject constructor() : LlmChatViewModelBase()
