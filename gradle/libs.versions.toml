@@ -1,4 +1,5 @@
 [versions]
+room = "2.6.1"
 agp = "8.8.2"
 kotlin = "2.1.0"
 coreKtx = "1.15.0"
@@ -39,6 +40,9 @@ exifinterface = "1.4.1"
 securityCrypto = "1.1.0"
 
 [libraries]
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
