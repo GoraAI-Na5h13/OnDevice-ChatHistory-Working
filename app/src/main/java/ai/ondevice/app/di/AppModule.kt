@@ -39,27 +39,25 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import androidx.room.Room
 import ai.ondevice.app.data.AppDatabase
+import ai.ondevice.app.data.ConversationDao
 
 @Module
 @InstallIn(SingletonComponent::class)
 internal object AppModule {
 
   // Provides the SettingsSerializer
-  @Provides
   @Singleton
   fun provideSettingsSerializer(): Serializer<Settings> {
     return SettingsSerializer
   }
 
   // Provides the UserDataSerializer
-  @Provides
   @Singleton
   fun provideUserDataSerializer(): Serializer<UserData> {
     return UserDataSerializer
   }
 
   // Provides DataStore<Settings>
-  @Provides
   @Singleton
   fun provideSettingsDataStore(
     @ApplicationContext context: Context,
@@ -72,7 +70,6 @@ internal object AppModule {
   }
 
   // Provides DataStore<UserData>
-  @Provides
   @Singleton
   fun provideUserDataDataStore(
     @ApplicationContext context: Context,
@@ -85,14 +82,12 @@ internal object AppModule {
   }
 
   // Provides AppLifecycleProvider
-  @Provides
   @Singleton
   fun provideAppLifecycleProvider(): AppLifecycleProvider {
     return GalleryLifecycleProvider()
   }
 
   // Provides DataStoreRepository
-  @Provides
   @Singleton
   fun provideDataStoreRepository(
     dataStore: DataStore<Settings>,
@@ -102,7 +97,6 @@ internal object AppModule {
   }
 
   // Provides DownloadRepository
-  @Provides
   @Singleton
   fun provideDownloadRepository(
     @ApplicationContext context: Context,
@@ -112,8 +106,6 @@ internal object AppModule {
   }
 
   @Provides
-  @Provides
-  @Singleton
   fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase {
     return Room.databaseBuilder(
       context,
@@ -124,7 +116,6 @@ internal object AppModule {
       .build()
   }
 
-  @Provides
   @Singleton
   fun provideConversationDao(database: AppDatabase): ConversationDao {
     return database.conversationDao()

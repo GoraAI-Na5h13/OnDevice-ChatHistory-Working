@@ -25,6 +25,7 @@ import kotlinx.coroutines.launch
 
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import ai.ondevice.app.common.processLlmResponse
 import ai.ondevice.app.data.Model
 import kotlinx.coroutines.flow.MutableStateFlow
