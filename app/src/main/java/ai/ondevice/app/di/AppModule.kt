@@ -39,6 +39,7 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import androidx.room.Room
 import ai.ondevice.app.data.AppDatabase
+import ai.ondevice.app.data.ConversationDao
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -109,9 +110,6 @@ internal object AppModule {
     lifecycleProvider: AppLifecycleProvider,
   ): DownloadRepository {
     return DefaultDownloadRepository(context, lifecycleProvider)
-  }
-
-  @Singleton
   
   @Provides
   @Singleton
