@@ -112,8 +112,6 @@ internal object AppModule {
   }
 
   @Provides
-  @Singleton
-  
   @Provides
   @Singleton
   fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase {

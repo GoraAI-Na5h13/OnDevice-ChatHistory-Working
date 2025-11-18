@@ -24,7 +24,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import ai.ondevice.app.common.processLlmResponse
 import ai.ondevice.app.data.Model
@@ -269,13 +268,18 @@ abstract class ChatViewModel(
     conversationDao?.let { dao ->
       viewModelScope.launch(Dispatchers.IO) {
         try {
+          // Only save text messages
+          if (message !is ChatMessageText) {
+            return@launch
+          }
+          
           // Get or create conversation thread
           if (currentThreadId == null) {
             currentThreadId = dao.insertThread(
               ConversationThread(
-                title = message.text.take(50).ifEmpty { "New Conversation" },
+                title = message.content.take(50).ifEmpty { "New Conversation" },
                 modelId = model.name,
-                taskId = model.task?.name ?: "chat",
+                taskId = "chat",
                 createdAt = System.currentTimeMillis(),
                 updatedAt = System.currentTimeMillis()
               )
@@ -287,7 +291,7 @@ abstract class ChatViewModel(
           dao.insertMessage(
             ConversationMessage(
               threadId = currentThreadId!!,
-              content = message.text,
+              content = message.content,
               isUser = message.side == ChatSide.USER,
               timestamp = System.currentTimeMillis()
             )
