@@ -16,6 +16,8 @@
 
 package ai.ondevice.app.ui.llmchat
 
+import ai.ondevice.app.data.ConversationDao
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
@@ -48,7 +50,9 @@ private val STATS =
     Stat(id = "latency", label = "Latency", unit = "sec"),
   )
 
-open class LlmChatViewModelBase() : ChatViewModel() {
+open class LlmChatViewModelBase(
+  conversationDao: ConversationDao? = null
+) : ChatViewModel(conversationDao) {
   fun generateResponse(
     model: Model,
     input: String,
@@ -268,7 +272,9 @@ open class LlmChatViewModelBase() : ChatViewModel() {
   }
 }
 
-@HiltViewModel class LlmChatViewModel @Inject constructor() : LlmChatViewModelBase()
+@HiltViewModel class LlmChatViewModel @Inject constructor(
+  conversationDao: ConversationDao? = null
+) : LlmChatViewModelBase(conversationDao)
 
 @HiltViewModel class LlmAskImageViewModel @Inject constructor() : LlmChatViewModelBase()
 

@@ -16,6 +16,14 @@
 
 package ai.ondevice.app.ui.common.chat
 
+import ai.ondevice.app.data.ConversationDao
+import ai.ondevice.app.data.ConversationThread
+import ai.ondevice.app.data.ConversationMessage
+import android.util.Log
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
+
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import ai.ondevice.app.common.processLlmResponse
@@ -52,7 +60,16 @@ data class ChatUiState(
 )
 
 /** ViewModel responsible for managing the chat UI state and handling chat-related operations. */
-abstract class ChatViewModel() : ViewModel() {
+abstract class ChatViewModel(
+  private val conversationDao: ConversationDao? = null
+) : ViewModel() {
+  companion object {
+    private const val TAG = "ChatViewModel"
+  }
+
+  private var currentThreadId: Long? = null
+
+
   private val _uiState = MutableStateFlow(createUiState())
   val uiState = _uiState.asStateFlow()
 
@@ -66,6 +83,9 @@ abstract class ChatViewModel() : ViewModel() {
     }
     newMessages.add(message)
     _uiState.update { _uiState.value.copy(messagesByModel = newMessagesByModel) }
+    
+    // Phase 2: Silent save to database (fire-and-forget)
+    saveMessageToDatabase(model, message)
   }
 
   fun insertMessageAfter(model: Model, anchorMessage: ChatMessage, messageToAdd: ChatMessage) {
@@ -240,4 +260,46 @@ abstract class ChatViewModel() : ViewModel() {
   private fun createUiState(): ChatUiState {
     return ChatUiState()
   }
+
+  /**
+   * Phase 2: Saves message to database without blocking UI.
+   * Fire-and-forget pattern - failures are logged but don't affect chat.
+   */
+  private fun saveMessageToDatabase(model: Model, message: ChatMessage) {
+    conversationDao?.let { dao ->
+      viewModelScope.launch(Dispatchers.IO) {
+        try {
+          // Get or create conversation thread
+          if (currentThreadId == null) {
+            currentThreadId = dao.insertThread(
+              ConversationThread(
+                title = message.text.take(50).ifEmpty { "New Conversation" },
+                modelId = model.name,
+                taskId = model.task?.name ?: "chat",
+                createdAt = System.currentTimeMillis(),
+                updatedAt = System.currentTimeMillis()
+              )
+            )
+            Log.d(TAG, "Created new thread: $currentThreadId")
+          }
+          
+          // Save the message
+          dao.insertMessage(
+            ConversationMessage(
+              threadId = currentThreadId!!,
+              content = message.text,
+              isUser = message.side == ChatSide.USER,
+              timestamp = System.currentTimeMillis()
+            )
+          )
+          
+          Log.d(TAG, "Saved message to thread $currentThreadId")
+        } catch (e: Exception) {
+          Log.e(TAG, "Failed to save message to database", e)
+          // Don't crash app if database fails - chat continues working
+        }
+      }
+    }
+  }
+
 }
