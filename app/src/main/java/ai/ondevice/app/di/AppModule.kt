@@ -108,4 +108,10 @@ internal object AppModule {
   ): DownloadRepository {
     return DefaultDownloadRepository(context, lifecycleProvider)
   }
+
+  @Provides
+  @Singleton
+  fun provideConversationDao(database: AppDatabase): ConversationDao {
+    return database.conversationDao()
+  }
 }
